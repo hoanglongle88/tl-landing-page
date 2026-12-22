@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link } from '@/core/components/atoms/Link'
 
 export function NotFoundPage() {
   return (

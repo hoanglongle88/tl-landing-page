@@ -21,6 +21,15 @@ export const products: Product[] = [
     imageAlt: 'Ảnh tham khảo thợ hàn đang gia công kết cấu kim loại',
     photoCredit: 'Collab Media / Pexels',
     photoSource: 'https://www.pexels.com/photo/a-worker-welding-metal-with-sparks-15059760/',
+    detail: {
+      slug: 'gia-cong-co-khi-theo-yeu-cau',
+      applications: [
+        'Sản phẩm đặt hàng theo kích thước và hình dạng riêng',
+        'Cấu kiện cơ khí theo bản vẽ kỹ thuật',
+        'Đơn hàng sử dụng vật tư do khách hàng cung cấp',
+      ],
+      fabricationScope: 'Phạm vi sản xuất, vật tư, thông số kỹ thuật và điều kiện bàn giao được trao đổi theo từng đơn hàng.',
+    },
   },
   {
     id: 'monopole',
@@ -146,23 +155,33 @@ export const products: Product[] = [
 
 export const productCategories: ProductCategory[] = [
   {
+    id: 'gia-cong-theo-yeu-cau',
+    title: 'Gia công theo yêu cầu',
+    description: 'Sản xuất trọn gói theo đơn đặt hàng hoặc gia công theo bản vẽ và vật tư do đối tác cung cấp.',
+    productIds: ['custom-fabrication'],
+  },
+  {
     id: 'vien-thong',
     title: 'Viễn thông',
+    description: 'Cấu kiện cột anten monopole gia công theo bản vẽ và thông số kỹ thuật được thống nhất.',
     productIds: ['monopole'],
   },
   {
     id: 'chieu-sang',
     title: 'Chiếu sáng',
+    description: 'Cột dàn đèn nâng hạ và vỏ tủ điều khiển chiếu sáng theo yêu cầu từng công trình.',
     productIds: ['raising-pole', 'lighting-cabinet'],
   },
   {
     id: 'giao-thong',
     title: 'Giao thông',
+    description: 'Cột đèn tín hiệu giao thông sản xuất theo bản vẽ và yêu cầu kỹ thuật.',
     productIds: ['traffic-pole'],
   },
   {
     id: 'thoat-nuoc-ha-tang',
     title: 'Thoát nước và hạ tầng',
+    description: 'Nắp cống và song chắn rác theo kích thước, hình dạng và quy cách công trình.',
     productIds: ['manhole-cover', 'trash-screen'],
   },
 ]
@@ -252,11 +271,11 @@ export const aboutContent: AboutContent = {
     { title: 'Phát triển', description: 'Hướng tới cải tiến quy trình và nâng cao năng lực sản xuất.' },
   ],
   heroImage: {
-    src: '/images/sample-hero-fabrication.jpg',
-    alt: 'Ảnh tham khảo thợ hàn gia công chi tiết kim loại trong nhà xưởng',
+    src: '/images/sample-welding.jpg',
+    alt: 'Ảnh tham khảo thao tác hàn trên kết cấu kim loại',
     caption: 'Ảnh tham khảo, không phải nhà xưởng hay sản phẩm đã bàn giao của Trường Long.',
-    photoCredit: 'Elif / Pexels',
-    photoSource: 'https://www.pexels.com/photo/man-welding-steel-10395741/',
+    photoCredit: 'Collab Media / Pexels',
+    photoSource: 'https://www.pexels.com/photo/a-worker-welding-metal-with-sparks-15059760/',
   },
 }
 

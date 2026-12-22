@@ -1,8 +1,10 @@
 import { ArrowRight, Check } from 'lucide-react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import { Anchor, Link } from '@/core/components/atoms/Link'
 import { Button } from '@/core/components/atoms/Button'
 import { SectionHeading } from '@/core/components/molecules/SectionHeading'
 import { productCategories, products } from '@/core/constants/company'
+import { ProductImage } from '@/core/components/molecules/ProductImage'
 import type { Product, ProductCategory } from '@/core/interface/company.interface'
 import { NotFoundPage } from '@/pages/notFound'
 
@@ -12,10 +14,10 @@ function ProductDetailContent({ product, category }: { product: Product; categor
     <>
       <section className="product-detail-hero" aria-labelledby="product-detail-title">
         <div className="container-shell">
-          <nav className="about-breadcrumb" aria-label="Đường dẫn"><ol><li><Link to="/">Trang chủ</Link></li><li><Link to="/san-pham">Sản phẩm</Link></li>{category && <li><a href={`/san-pham#${category.id}`}>{category.title}</a></li>}<li aria-current="page">{product.title}</li></ol></nav>
+          <nav className="about-breadcrumb" aria-label="Đường dẫn"><ol><li><Link to="/">Trang chủ</Link></li><li><Link to="/san-pham">Sản phẩm</Link></li>{category && <li><Link to={`/san-pham#${category.id}`}>{category.title}</Link></li>}<li aria-current="page">{product.title}</li></ol></nav>
           <div className="product-detail-layout">
             <div className="product-detail-copy"><p className="eyebrow"><span aria-hidden="true" />{category?.title ?? 'SẢN PHẨM CƠ KHÍ'}</p><h1 id="product-detail-title">{product.title}</h1><p className="product-detail-lead">{product.description}</p><p className="product-detail-scope">{detail.fabricationScope}</p>{product.id === 'lighting-cabinet' && <p className="product-scope-note"><span aria-hidden="true">*</span> Thiết bị điện, lắp đặt hệ thống điều khiển và đấu nối cần được xác nhận riêng.</p>}<div className="product-detail-actions"><Button asChild><Link to="/lien-he">Trao đổi yêu cầu <ArrowRight size={17} aria-hidden="true" /></Link></Button><Link className="text-link" to="/san-pham">Xem tất cả sản phẩm</Link></div></div>
-            <figure className="product-detail-visual"><img src={product.image} alt={product.imageAlt} fetchPriority="high" /><figcaption><strong>Ảnh tham khảo</strong><a href={product.photoSource} target="_blank" rel="noreferrer">Nguồn: {product.photoCredit}</a></figcaption></figure>
+            <figure className="product-detail-visual"><ProductImage src={product.image} alt={product.imageAlt} loading="eager" /><figcaption><strong>Ảnh tham khảo</strong><Anchor href={product.photoSource} target="_blank" rel="noreferrer">Nguồn: {product.photoCredit}</Anchor></figcaption></figure>
           </div>
         </div>
       </section>

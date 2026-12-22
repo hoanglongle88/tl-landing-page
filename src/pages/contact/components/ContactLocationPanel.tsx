@@ -1,6 +1,7 @@
 import { ArrowUpRight, MapPin } from 'lucide-react'
 import { company } from '@/core/constants/company'
 import { companyLocation, companyLocationDirectionsUrl, companyLocationGoogleMapsUrl, companyMapEmbedUrl } from '@/core/constants/contact'
+import { Anchor } from '@/core/components/atoms/Link'
 
 export function ContactLocationPanel() {
   return (
@@ -19,12 +20,12 @@ export function ContactLocationPanel() {
           allowFullScreen
         />
       </div>
-      <a className="contact-directions-link" href={companyLocationGoogleMapsUrl} target="_blank" rel="noreferrer">
+      <Anchor className="contact-directions-link" href={companyLocationGoogleMapsUrl} target="_blank" rel="noreferrer">
         Xem vị trí trên Google Maps <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
-      <a className="contact-directions-link" href={companyLocationDirectionsUrl} target="_blank" rel="noreferrer">
+      </Anchor>
+      <Anchor className="contact-directions-link" href={companyLocationDirectionsUrl} target="_blank" rel="noreferrer">
         Chỉ đường đến Trường Long <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
+      </Anchor>
     </div>
   )
 }

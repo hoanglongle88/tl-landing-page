@@ -1,5 +1,6 @@
 import { ArrowRight, Building2 } from 'lucide-react'
-import { Link } from 'react-router'
+import { Card } from '@heroui/react/card'
+import { Link } from '@/core/components/atoms/Link'
 import { company } from '@/core/constants/company'
 import { Button } from '@/core/components/atoms/Button'
 
@@ -17,14 +18,14 @@ export function ContactSection() {
             </Button>
           </div>
         </div>
-        <div className="contact-company-card">
+        <Card variant="transparent" className="contact-company-card">
           <span className="contact-card-icon"><Building2 size={21} aria-hidden="true" /></span>
           <span className="contact-card-label">ĐƠN VỊ GIA CÔNG CƠ KHÍ</span>
           <h3>{company.name}</h3>
           <span className="contact-card-divider" />
           <p>Gia công theo yêu cầu<br />Đồng hành cùng công trình của bạn.</p>
           <span className="contact-card-index" aria-hidden="true">TL / COMPANY</span>
-        </div>
+        </Card>
       </div>
       <div className="contact-gridline" aria-hidden="true" />
     </section>

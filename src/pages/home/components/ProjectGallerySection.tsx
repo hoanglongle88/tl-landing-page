@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Image as ImageIcon } from 'lucide-react'
 import { Button } from '@/core/components/atoms/Button'
 import { SectionHeading } from '@/core/components/molecules/SectionHeading'
 import { projectSlides } from '@/core/constants/company'
+import { ProductImage } from '@/core/components/molecules/ProductImage'
+import { Anchor } from '@/core/components/atoms/Link'
 
 type Direction = 'next' | 'previous'
 
@@ -43,13 +45,13 @@ export function ProjectGallerySection() {
             />
             {count > 1 ? (
               <div className="gallery-controls" aria-label="Điều khiển ảnh sản phẩm">
-                <Button variant="secondary" size="small" aria-label="Ảnh trước" onClick={() => moveSlide('previous')}>
+                <Button variant="secondary" size="small" aria-label="Ảnh trước" onPress={() => moveSlide('previous')}>
                   <ArrowLeft size={16} aria-hidden="true" />
                 </Button>
                 <span className="gallery-count" aria-live="polite" aria-atomic="true">
                   {String(activeIndex + 1).padStart(2, '0')} <i>/</i> {String(count).padStart(2, '0')}
                 </span>
-                <Button variant="secondary" size="small" aria-label="Ảnh tiếp theo" onClick={() => moveSlide('next')}>
+                <Button variant="secondary" size="small" aria-label="Ảnh tiếp theo" onPress={() => moveSlide('next')}>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Button>
               </div>
@@ -66,14 +68,14 @@ export function ProjectGallerySection() {
                   exit={{ next: 'gallery-exit-next', previous: 'gallery-exit-previous', default: 'none' }}
                 >
                   <figure className="project-slide">
-                    <img src={activeSlide.image} alt={activeSlide.alt} loading="lazy" decoding="async" />
+                    <ProductImage src={activeSlide.image} alt={activeSlide.alt} />
                     <figcaption>
                     <span className="project-slide-category">{activeSlide.category}</span>
                     <h3>{activeSlide.title}</h3>
                     <p>{activeSlide.description}</p>
-                    <a className="project-photo-credit" href={activeSlide.photoSource} target="_blank" rel="noreferrer">
+                    <Anchor className="project-photo-credit" href={activeSlide.photoSource} target="_blank" rel="noreferrer">
                       Ảnh: {activeSlide.photoCredit}
-                    </a>
+                    </Anchor>
                     </figcaption>
                   </figure>
                 </ViewTransition>
@@ -81,13 +83,15 @@ export function ProjectGallerySection() {
               {count > 1 ? (
                 <div className="gallery-pagination" aria-label="Chọn ảnh sản phẩm">
                   {projectSlides.map((slide, index) => (
-                    <button
+                    <Button
                       key={slide.id}
                       type="button"
+                      variant="quiet"
+                      size="small"
                       className="gallery-dot"
                       aria-label={`Hiển thị ảnh ${index + 1}: ${slide.title}`}
                       aria-current={index === activeIndex ? 'true' : undefined}
-                      onClick={() => goToSlide(index, index > activeIndex ? 'next' : 'previous')}
+                      onPress={() => goToSlide(index, index > activeIndex ? 'next' : 'previous')}
                     />
                   ))}
                 </div>

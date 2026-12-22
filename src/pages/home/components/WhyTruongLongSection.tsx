@@ -1,4 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
+import { Card } from '@heroui/react/card'
+import { Anchor } from '@/core/components/atoms/Link'
 import { SectionHeading } from '@/core/components/molecules/SectionHeading'
 import { reasons } from '@/core/constants/company'
 
@@ -13,13 +15,13 @@ export function WhyTruongLongSection() {
             title="Một đối tác cùng bạn làm rõ bài toán gia công"
             description="Tập trung vào yêu cầu thực tế, phạm vi sản xuất và cách phối hợp phù hợp cho từng công trình."
           />
-          <a className="reasons-link" href="#contact">Bắt đầu trao đổi <ArrowUpRight size={15} aria-hidden="true" /></a>
+          <Anchor className="reasons-link" href="#contact">Bắt đầu trao đổi <ArrowUpRight size={15} aria-hidden="true" /></Anchor>
         </div>
         <div className="reasons-grid">
           {reasons.map((reason) => (
-            <article className="reason-card" key={reason.number}>
+            <Card variant="transparent" className="reason-card" key={reason.number} render={(props) => <article {...props} />}>
               <span>{reason.number}</span><h3>{reason.title}</h3><p>{reason.description}</p>
-            </article>
+            </Card>
           ))}
         </div>
       </div>

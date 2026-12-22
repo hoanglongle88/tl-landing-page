@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react'
-import { Link } from 'react-router'
+import { Card } from '@heroui/react/card'
+import { Anchor, Link } from '@/core/components/atoms/Link'
 import { SectionHeading } from '@/core/components/molecules/SectionHeading'
 import { Button } from '@/core/components/atoms/Button'
 import { aboutContent, company } from '@/core/constants/company'
@@ -35,9 +36,9 @@ export function AboutPage() {
                 <span>
                   <strong>Ảnh tham khảo gia công kim loại</strong>
                   <small>{aboutContent.heroImage.caption}</small>
-                  <a href={aboutContent.heroImage.photoSource} target="_blank" rel="noreferrer" className="hero-photo-credit">
+                  <Anchor href={aboutContent.heroImage.photoSource} target="_blank" rel="noreferrer" className="hero-photo-credit">
                     Nguồn: {aboutContent.heroImage.photoCredit}
-                  </a>
+                  </Anchor>
                 </span>
               </figcaption>
             </figure>
@@ -99,11 +100,11 @@ export function AboutPage() {
           </div>
           <div className="about-cooperation-grid">
             {aboutContent.cooperationModels.map((model) => (
-              <article className="about-cooperation-card" key={model.number}>
+              <Card variant="transparent" className="about-cooperation-card" key={model.number} render={(props) => <article {...props} />}>
                 <span className="about-card-index">{model.number}</span>
                 <h3>{model.title}</h3>
                 <p>{model.description}</p>
-              </article>
+              </Card>
             ))}
           </div>
         </div>
@@ -137,14 +138,14 @@ export function AboutPage() {
             description="Tầm nhìn và sứ mệnh được xây dựng quanh nhu cầu kỹ thuật và sự hợp tác cùng khách hàng."
           />
           <div className="about-direction-grid">
-            <article className="about-direction-card">
+            <Card variant="transparent" className="about-direction-card" render={(props) => <article {...props} />}>
               <span className="about-direction-label">TẦM NHÌN</span>
               <p>{aboutContent.vision}</p>
-            </article>
-            <article className="about-direction-card about-direction-card-accent">
+            </Card>
+            <Card variant="transparent" className="about-direction-card about-direction-card-accent" render={(props) => <article {...props} />}>
               <span className="about-direction-label">SỨ MỆNH</span>
               <p>{aboutContent.mission}</p>
-            </article>
+            </Card>
           </div>
         </div>
       </section>
@@ -158,11 +159,11 @@ export function AboutPage() {
           />
           <div className="about-values-grid">
             {aboutContent.coreValues.map((value, index) => (
-              <article className="about-value-card" key={value.title}>
+              <Card variant="transparent" className="about-value-card" key={value.title} render={(props) => <article {...props} />}>
                 <span>{String(index + 1).padStart(2, '0')}</span>
                 <h3>{value.title}</h3>
                 <p>{value.description}</p>
-              </article>
+              </Card>
             ))}
           </div>
         </div>

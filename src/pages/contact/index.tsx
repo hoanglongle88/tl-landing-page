@@ -1,4 +1,5 @@
-import { Link } from 'react-router'
+import { Card } from '@heroui/react/card'
+import { Link } from '@/core/components/atoms/Link'
 import { ContactRequestForm } from '@/pages/contact/components/ContactRequestForm'
 import { ContactLocationPanel } from '@/pages/contact/components/ContactLocationPanel'
 
@@ -22,16 +23,16 @@ export function ContactPage() {
       </section>
       <section className="section contact-page-main" aria-label="Gửi yêu cầu và thông tin vị trí">
         <div className="container-shell contact-page-grid">
-          <section className="contact-form-card" aria-labelledby="contact-form-title">
+          <Card variant="transparent" className="contact-form-card" aria-labelledby="contact-form-title" render={(props) => <section {...props} />}>
             <p className="eyebrow"><span aria-hidden="true" />YÊU CẦU GIA CÔNG</p>
             <h2 id="contact-form-title">Thông tin dự án</h2>
             <ContactRequestForm />
-          </section>
-          <aside className="contact-location-card" aria-labelledby="contact-location-title">
+          </Card>
+          <Card variant="transparent" className="contact-location-card" aria-labelledby="contact-location-title" render={(props) => <aside {...props} />}>
             <p className="eyebrow"><span aria-hidden="true" />VỊ TRÍ</p>
             <h2 id="contact-location-title">Tìm Trường Long</h2>
             <ContactLocationPanel />
-          </aside>
+          </Card>
         </div>
       </section>
     </>

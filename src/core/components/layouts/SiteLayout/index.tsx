@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { SiteFooter } from '@/core/components/layouts/SiteFooter'
+import { Anchor } from '@/core/components/atoms/Link'
 import { SiteHeader } from '@/core/components/layouts/SiteHeader'
 import { RouteTransition } from '@/core/components/layouts/RouteTransition'
 
@@ -33,7 +34,7 @@ export function SiteLayout() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+      <Anchor className="skip-link" href="#main-content">Bỏ qua điều hướng</Anchor>
       <div id="top" />
       <SiteHeader />
       <main id="main-content">

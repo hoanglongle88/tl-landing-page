@@ -1,15 +1,17 @@
 import { ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router'
+import { Card } from '@heroui/react/card'
+import { Anchor, Link } from '@/core/components/atoms/Link'
 import type { Product } from '@/core/interface/company.interface'
+import { ProductImage } from '@/core/components/molecules/ProductImage'
 
 export function ProductCard({ product }: { product: Product }) {
   const to = product.detail ? `/san-pham/${product.detail.slug}` : '/san-pham'
 
   return (
-    <article className="product-card">
+    <Card variant="transparent" className="product-card" render={(props) => <article {...props} />}>
       <Link className="product-card-link" to={to} aria-label={`${product.title} — ${product.detail ? 'Xem chi tiết' : 'Xem danh mục sản phẩm'}`}>
         <div className="product-photo">
-          <img src={product.image} alt={product.imageAlt} loading="lazy" decoding="async" />
+          <ProductImage src={product.image} alt={product.imageAlt} />
           <span className="product-photo-badge">ẢNH THAM KHẢO</span>
         </div>
         <div className="product-card-content">
@@ -22,7 +24,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </div>
       </Link>
-      <a className="product-photo-credit" href={product.photoSource} target="_blank" rel="noreferrer">Ảnh: {product.photoCredit}</a>
-    </article>
+      <Anchor className="product-photo-credit" href={product.photoSource} target="_blank" rel="noreferrer">Ảnh: {product.photoCredit}</Anchor>
+    </Card>
   )
 }
