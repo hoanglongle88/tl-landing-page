@@ -239,14 +239,27 @@ button { font: inherit; }
 .contact-company-card p { color: #c8d4da; font-size: 12px; line-height: 1.65; }
 .contact-card-index { position: absolute; right: 22px; bottom: 20px; color: #a8b8c0; font-size: 10px; font-weight: 700; }
 .contact-gridline { position: absolute; inset: 0 0 0 auto; width: 38%; opacity: .13; background-image: linear-gradient(rgb(158 216 235 / 32%) 1px, transparent 1px), linear-gradient(90deg, rgb(158 216 235 / 32%) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to right, transparent, #000); }
-.site-footer { border-top: 1px solid #cbd7dd; background: #e8eef1; }
-.footer-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; padding-block: 30px; border-bottom: 1px solid #cbd7dd; }
-.footer-brand .brand-logo { width: 48px; }
-.footer-brand .brand-name { font-size: 18px; }
-.footer-brand .brand-caption { font-size: 8px; }
-.footer-main > p { max-width: 560px; margin: 0; color: #52636d; font-size: 11px; line-height: 1.6; }
-.back-top { display: inline-flex; align-items: center; gap: 7px; color: var(--brand-blue-dark); font-size: 12px; font-weight: 700; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-block: 15px 19px; color: #60717b; font-size: 10px; }
+.site-footer { position: relative; overflow: hidden; border-top: 4px solid var(--brand-red); background: var(--brand-steel); color: #f5f7f8; }
+.site-footer::before { position: absolute; inset: 0 0 auto; height: 100%; background-image: linear-gradient(rgb(158 216 235 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(158 216 235 / 4%) 1px, transparent 1px); background-size: 32px 32px; content: ''; mask-image: linear-gradient(to bottom, #000, transparent 76%); pointer-events: none; }
+.footer-main, .footer-bottom { position: relative; z-index: 1; }
+.footer-main { display: grid; grid-template-columns: minmax(230px, 1.15fr) minmax(140px, .7fr) minmax(240px, 1fr) auto; align-items: start; gap: clamp(24px, 4vw, 60px); padding-block: 48px 38px; border-bottom: 1px solid rgb(232 238 241 / 17%); }
+.footer-identity { min-width: 0; }
+.footer-brand { display: inline-flex; width: fit-content; border-radius: 4px; }
+.footer-brand .brand-logo { width: 52px; }
+.footer-brand .brand-name { color: #fff; font-size: 19px; }
+.footer-brand .brand-caption { color: #b8c7ce; font-size: 8px; }
+.footer-company-name { max-width: 290px; margin: 25px 0 0; color: #d5e0e5; font-size: 13px; font-weight: 600; line-height: 1.65; }
+.footer-brand-rule { display: block; width: 42px; height: 3px; margin-top: 16px; background: var(--brand-red); }
+.footer-navigation, .footer-location { display: grid; justify-items: start; gap: 13px; }
+.footer-column-title { margin: 3px 0 5px; color: #9ed8eb; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.footer-navigation > a, .footer-location > a { display: inline-flex; align-items: center; gap: 7px; color: #e4ebee; font-size: 13px; line-height: 1.45; text-decoration: none; transition: color 160ms ease; }
+.footer-navigation > a:hover, .footer-location > a:hover { color: #9ed8eb; }
+.footer-address { display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: start; gap: 9px; max-width: 310px; margin: 0; color: #d5e0e5; font-size: 13px; line-height: 1.65; }
+.footer-address svg { margin-top: 2px; color: #9ed8eb; }
+.footer-location .footer-map-link { color: #9ed8eb; font-weight: 600; }
+.back-top { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgb(158 216 235 / 35%); border-radius: 3px; padding: 10px 12px; color: #fff; font-size: 11px; font-weight: 700; text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease; }
+.back-top:hover { border-color: #9ed8eb; background: rgb(255 255 255 / 7%); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-block: 15px 19px; color: #aebdc5; font-size: 10px; }
 
 /* Product catalogue, detail and reference gallery */
 .products-hero, .about-hero, .contact-page-hero, .product-detail-hero, .projects-hero { padding: 28px 0 66px; border-bottom: 1px solid var(--border); background: #eef3f5; }
@@ -541,9 +554,12 @@ button { font: inherit; }
   .contact-layout { grid-template-columns: 1fr; gap: 32px; }
   .contact-copy h2 { font-size: clamp(52px, 14vw, 72px); }
   .contact-company-card { min-height: 250px; }
-  .footer-main { grid-template-columns: 1fr auto; gap: 20px; }
-  .footer-main > p { grid-column: 1 / -1; grid-row: 2; }
-  .footer-brand .brand-logo { width: 43px; }
+  .footer-main { grid-template-columns: minmax(0, 1fr) minmax(150px, .8fr); gap: 30px 24px; padding-block: 38px 30px; }
+  .footer-identity { grid-column: 1; }
+  .footer-navigation { grid-column: 2; }
+  .footer-location { grid-column: 1; }
+  .back-top { grid-column: 2; grid-row: 2; justify-self: start; align-self: start; }
+  .footer-brand .brand-logo { width: 46px; }
   .footer-brand .brand-name { font-size: 16px; }
   .footer-brand .brand-caption { font-size: 7px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 6px; }
@@ -606,9 +622,11 @@ button { font: inherit; }
   .home-flow-grid { grid-template-columns: 1fr; }
   .home-flow-grid li { min-height: 0; }
   .about-values-grid { grid-template-columns: 1fr; }
-  .footer-main { grid-template-columns: 1fr; }
-  .footer-main > p { grid-column: 1; }
-  .back-top { justify-self: start; }
+  .footer-main { grid-template-columns: 1fr; gap: 26px; }
+  .footer-identity, .footer-navigation, .footer-location, .back-top { grid-column: 1; grid-row: auto; }
+  .footer-navigation { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .footer-column-title { grid-column: 1 / -1; }
+  .footer-bottom { font-size: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
